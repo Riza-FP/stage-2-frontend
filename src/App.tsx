@@ -1,41 +1,24 @@
 
-import { useState } from "react";
 import TodoList from "./components/TodoList";
-import "./App.css";
-
-interface Todo {
-  id: number;
-  text: string;
-  completed: boolean;
-}
-
-const DUMMY_TODOS: Todo[] = [
-  { id: 1, text: "Learn React Basics", completed: true },
-  { id: 2, text: "Build a Todo App", completed: false },
-  { id: 3, text: "Master Props and State", completed: false },
-  { id: 4, text: "Deploy to Netlify", completed: false },
-];
+import { TodoForm } from "./components/TodoForm";
+import { TodoProvider } from "./context/TodoContext";
 
 function App() {
-  const [todos, setTodos] = useState<Todo[]>(DUMMY_TODOS);
-
-  const toggleComplete = (id: number) => {
-    setTodos((prevTodos) =>
-      prevTodos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    );
-  };
-
   return (
-    <div className="app-container">
-      <header>
-        <h1>To-Do List</h1>
-      </header>
-      <main>
-        <TodoList todos={todos} toggleComplete={toggleComplete} />
-      </main>
-    </div>
+    <TodoProvider>
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center py-10 px-4">
+        <div className="w-full max-w-md bg-white rounded-lg shadow-md p-6">
+          <header className="mb-6 text-center">
+            <h1 className="text-3xl font-bold text-gray-800">To-Do List</h1>
+            <p className="text-gray-500">Managed with React Context</p>
+          </header>
+          <main>
+            <TodoForm />
+            <TodoList />
+          </main>
+        </div>
+      </div>
+    </TodoProvider>
   );
 }
 

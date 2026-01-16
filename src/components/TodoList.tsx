@@ -1,22 +1,19 @@
 
+import { useTodo } from "../context/TodoContext";
 import TodoItem from "./TodoItem";
 
-interface Todo {
-    id: number;
-    text: string;
-    completed: boolean;
-}
+function TodoList() {
+    // Access global state directly
+    const { todos } = useTodo();
 
-interface TodoListProps {
-    todos: Todo[];
-    toggleComplete: (id: number) => void;
-}
+    if (todos.length === 0) {
+        return <p className="text-center text-gray-400 mt-4">No tasks yet. Add one above!</p>;
+    }
 
-function TodoList({ todos, toggleComplete }: TodoListProps) {
     return (
-        <div>
+        <div className="bg-white rounded-md border border-gray-100 divide-y divide-gray-100">
             {todos.map((todo) => (
-                <TodoItem key={todo.id} todo={todo} toggleComplete={toggleComplete} />
+                <TodoItem key={todo.id} todo={todo} />
             ))}
         </div>
     );
